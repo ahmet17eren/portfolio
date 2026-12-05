@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keeping radio-sample processing independent of HTTP delivery in an ADS-B receiver.">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>NetRadar · Ahmet Eren Aslan</title>
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../"><img src="../assets/mark.png" alt="" width="33" height="33"> Ahmet Eren Aslan</a>
+      <nav aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="https://github.com/ahmet17eren">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="case-hero">
+      <a class="text-link back" href="../#projects">All projects</a>
+      <p class="label">Real-time systems · Team project</p>
+      <h1>NetRadar</h1>
+      <p class="lede">A Raspberry Pi 4 and an RTL-SDR dongle receive aircraft broadcasts. The software validates Mode S frames, decodes aircraft state, and sends events to a dashboard.</p>
+      <div class="link-row"><a class="text-link" href="https://github.com/adenizli/netradar">Team repository</a><a class="text-link" href="https://github.com/adenizli/netradar/blob/main/docs/FIELD_BASELINE.md">Field measurements</a></div>
+    </header>
+    <figure class="case-media">
+      <img src="../assets/netradar-demo.jpg" alt="NetRadar’s demo dashboard showing simulated aircraft, their positions, and monitoring zones" width="1280" height="720">
+      <figcaption>Dashboard in demo mode. The benchmark and live-run measurements below come from separate tests documented in the team repository.</figcaption>
+    </figure>
+
+    <div class="case-layout">
+      <aside aria-label="On this page">
+        <p class="label">On this page</p>
+          <a href="#receiver">Receiver and decoder</a>
+          <a href="#delivery">Keeping HTTP off the sample path</a>
+          <a href="#replay">Controlled replay</a>
+          <a href="#live">30-minute live run</a>
+      </aside>
+      <div class="case-content">
+        <section id="receiver" aria-labelledby="receiver-title">
+          <h2 id="receiver-title">Receiver and decoder</h2>
+          <p>The input is a stream of 1090 MHz samples at 2 million complex samples per second. I implemented Mode S frame validation and ADS-B position and velocity decoding. The dashboard consumes decoded aircraft events.</p>
+          <ol class="flow" aria-label="Receiver pipeline"><li>RTL-SDR</li><li>Frame validation</li><li>ADS-B decoding</li><li>Event delivery</li></ol>
+        </section>
+        <section id="delivery" aria-labelledby="delivery-title">
+          <h2 id="delivery-title">Keeping HTTP off the sample path</h2>
+          <p>When the decoder waited for an HTTP response, incoming samples could fill the input buffer. I moved POSTs into an ordered delivery worker with one request in flight and a bounded queue of pending events. The sample buffer stayed the same size.</p>
+          <p>The queue gives the decoder room to keep processing during a slow request. Its bound also makes sustained backlog a condition that can be measured.</p>
+        </section>
+        <section id="replay" aria-labelledby="replay-title">
+          <h2 id="replay-title">Controlled replay</h2>
+          <p>On the Pi 4, the team replayed the same six clips at the same pace before and after the change. The default configuration used 8,192 samples per chunk and room for 64 chunks. Each test received 24 million samples with 300 ms of added HTTP delay.</p>
+          <figure class="benchmark">
+            <dl>
+              <div><dt>Synchronous HTTP</dt><dd>4,767,744</dd></div>
+              <div><dt>Ordered delivery worker</dt><dd>0</dd></div>
+            </dl>
+            <figcaption>Application-dropped IQ samples with the default queue and 300 ms of added HTTP delay.</figcaption>
+          </figure>
+          <p>Peak input queue depth fell from 64 to 16 chunks. The backend accepted 24 events with the worker, up from 18 in the synchronous version.</p>
+        </section>
+        <section id="live" aria-labelledby="live-title">
+          <h2 id="live-title">30-minute live run</h2>
+          <p>A separate live run at 2 MS/s processed 3.6 billion complex samples with no application-level sample drops or DSP sample-index gaps. The backend accepted all 2,894 decoded events from that run.</p>
+          <p>The live run checks sustained receiver behavior. The identical-input replay isolates the effect of delaying HTTP delivery.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>Ahmet Eren Aslan</span><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

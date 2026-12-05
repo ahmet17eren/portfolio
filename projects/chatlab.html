@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Persistent conversation memory for a locally hosted language-model application.">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>ChatLab · Ahmet Eren Aslan</title>
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../"><img src="../assets/mark.png" alt="" width="33" height="33"> Ahmet Eren Aslan</a>
+      <nav aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="https://github.com/ahmet17eren">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="case-hero">
+      <a class="text-link back" href="../#projects">All projects</a>
+      <p class="label">NetLAB · Research in progress</p>
+      <h1>ChatLab</h1>
+      <p class="lede">ChatLab is the conversational application in LabLM, a self-hosted platform that gives research labs shared access to language models. My focus is memory across chat sessions.</p>
+    </header>
+
+    <div class="case-layout">
+      <aside aria-label="On this page">
+        <p class="label">On this page</p>
+          <a href="#problem">The context problem</a>
+          <a href="#memory">How memory enters a new chat</a>
+          <a href="#contributions">My contributions</a>
+      </aside>
+      <div class="case-content">
+        <section id="problem" aria-labelledby="problem-title">
+          <h2 id="problem-title">The context problem</h2>
+          <p>A new chat can depend on a decision made in an older session. The goal is to give the model access to the relevant history at inference time while keeping the amount of supplied context manageable.</p>
+        </section>
+        <section id="memory" aria-labelledby="memory-title">
+          <h2 id="memory-title">How memory enters a new chat</h2>
+          <p>I’m developing a pipeline that stores a user’s conversation history and retrieves relevant material when a later request needs it. The retrieved content becomes part of the context supplied to the locally hosted model.</p>
+          <ol class="flow" aria-label="Conceptual memory pipeline"><li>Conversation history</li><li>Retrieve relevant context</li><li>Local model</li></ol>
+          <p>The retrieval step is where the product decision lives. It determines which previous exchanges are useful for the current prompt.</p>
+        </section>
+        <section id="contributions" aria-labelledby="contributions-title">
+          <h2 id="contributions-title">My contributions</h2>
+          <p>Alongside the memory work, I implemented conversation API endpoints, including request validation and pagination. I added integration tests around the API behavior.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>Ahmet Eren Aslan</span><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

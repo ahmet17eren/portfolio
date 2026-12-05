@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Six smaller engineering projects covering data structures, pathfinding, physics, and search.">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Coursework projects · Ahmet Eren Aslan</title>
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../"><img src="../assets/mark.png" alt="" width="33" height="33"> Ahmet Eren Aslan</a>
+      <nav aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="https://github.com/ahmet17eren">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="case-hero">
+      <a class="text-link back" href="../#projects">All projects</a>
+      <p class="label">Boğaziçi University · Java and algorithms</p>
+      <h1>Coursework projects</h1>
+      <p class="lede">Smaller builds in data structures, pathfinding, and game simulation. Each entry highlights an implementation decision and links to code where available.</p>
+    </header>
+
+    <div class="case-layout">
+      <aside aria-label="On this page">
+        <p class="label">On this page</p>
+          <a href="#gigmatch">GigMatch Pro</a>
+          <a href="#avl">AVL card-game simulation</a>
+          <a href="#gold-trail">Gold Trail</a>
+          <a href="#brick-breaker">Brick Breaker</a>
+          <a href="#platformer">Puzzle platformer</a>
+          <a href="#knights-tour">Knight’s Tour solver</a>
+      </aside>
+      <div class="case-content notes">
+        <article id="gigmatch" aria-labelledby="gigmatch-title">
+          <h2 id="gigmatch-title">GigMatch Pro</h2>
+          <p>A freelancer marketplace simulation that ranks available candidates within each service. I used a custom hash table for lookups and a separate indexed max-heap per service for ranked access. When a candidate’s rating or availability changes, the heap can update that entry without rebuilding the whole ranking.</p>
+          <a class="text-link" href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/Project-2">GigMatch Pro source</a>
+        </article>
+        <article id="avl" aria-labelledby="avl-title">
+          <h2 id="avl-title">AVL card-game simulation</h2>
+          <p>A card simulator that needs ordered access as attack and health values change. I used self-balancing AVL indexes, including health trees within attack groups. Rounds update or remove cards from the relevant indexes as their state changes.</p>
+          <a class="text-link" href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/project-1">AVL simulation source</a>
+        </article>
+        <article id="gold-trail" aria-labelledby="gold-trail-title">
+          <h2 id="gold-trail-title">Gold Trail</h2>
+          <p>A knight moves through a grid with weighted terrain and blocked tiles. I implemented Dijkstra’s algorithm to find least-cost paths between positions. For visiting several objectives, I computed pairwise routes and used a nearest-neighbor heuristic to choose a visit order.</p>
+          <a class="text-link" href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw3">Gold Trail source</a>
+        </article>
+        <article id="brick-breaker" aria-labelledby="brick-breaker-title">
+          <h2 id="brick-breaker-title">Brick Breaker</h2>
+          <p>A Java arcade coursework project focused on the motion and collision loop. I decomposed ball velocity into directional components and used surface normals in the collision response. The alternate version changes the paddle size and ball speed during play.</p>
+          <a class="text-link" href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw1">Brick Breaker source</a>
+        </article>
+        <article id="platformer" aria-labelledby="platformer-title">
+          <h2 id="platformer-title">Puzzle platformer</h2>
+          <p>A Java platformer that reuses one map while changing rules between stages. I separated the player, map, stage configuration, and game loop so a stage can change gravity or control mappings while keeping collision and rendering logic in their own components.</p>
+          <a class="text-link" href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw2">Platformer source</a>
+        </article>
+        <article id="knights-tour" aria-labelledby="knights-tour-title">
+          <h2 id="knights-tour-title">Knight’s Tour solver</h2>
+          <p>A recursive search project that explores knight moves on a 24 × 24 board. The solver tracks visited squares and backtracks when a partial tour runs out of legal moves. The search stops when it finds a tour that visits every square once.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>Ahmet Eren Aslan</span><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
