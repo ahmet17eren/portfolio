@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/clock.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,11 +28,26 @@
 
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="clock-face" data-clock>
+          <div class="clock-ticks"></div>
+          <div class="clock-ticks clock-ticks-major"></div>
+          <span class="clock-number clock-noon">12</span>
+          <span class="clock-number clock-three">3</span>
+          <span class="clock-number clock-six">6</span>
+          <span class="clock-number clock-nine">9</span>
+          <span class="clock-city">İstanbul</span>
+          <i class="clock-hand clock-hour"></i>
+          <i class="clock-hand clock-minute"></i>
+          <i class="clock-hand clock-second"></i>
+          <i class="clock-pin"></i>
+        </div>
+      </div>
+      <div class="hero-copy">
         <p class="label">Computer Engineering · Boğaziçi University</p>
         <h1 id="hero-title">Ahmet Eren Aslan<span>.</span></h1>
+        <p class="hero-intro">I work on real-time data pipelines, retrieval for local language models, and software built around data structures.</p>
       </div>
-      <p>I work on real-time data pipelines, retrieval for local language models, and software built around data structures.</p>
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
