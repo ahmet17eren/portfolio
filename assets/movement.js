@@ -52,15 +52,15 @@ function mountMovement(ctx) {
     ctx.save();
     ctx.translate(center, center);
     const plate = ctx.createRadialGradient(-38, -40, 8, 0, 0, 206);
-    plate.addColorStop(0, "#2b4840");
-    plate.addColorStop(0.73, "#1e312b");
-    plate.addColorStop(1, "#111e1b");
+    plate.addColorStop(0, "#344868");
+    plate.addColorStop(0.73, "#202e48");
+    plate.addColorStop(1, "#151e32");
     disc(ctx, 0, 0, 197, plate);
     ctx.lineWidth = 1;
     for (const radius of [159, 177, 190, 197]) {
       ctx.beginPath();
       ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = radius === 197 ? "#a88756" : "#456258";
+      ctx.strokeStyle = radius === 197 ? "#a88756" : "#526786";
       ctx.stroke();
     }
     ctx.restore();
@@ -141,9 +141,9 @@ function drawGear(ctx, gear, phase) {
   ctx.strokeStyle = gear.copper ? "#dfaa83" : "#debf89";
   ctx.lineWidth = 0.72;
   ctx.stroke(gear.outline);
-  disc(ctx, 0, 0, gear.teeth > 30 ? 14 : 9, "#314a3e");
+  disc(ctx, 0, 0, gear.teeth > 30 ? 14 : 9, "#374d6e");
   disc(ctx, 0, 0, gear.teeth > 30 ? 10 : 6, "#8f7953");
-  disc(ctx, 0, 0, gear.teeth > 30 ? 4 : 2.8, "#1d312a");
+  disc(ctx, 0, 0, gear.teeth > 30 ? 4 : 2.8, "#1a2840");
   ctx.restore();
 }
 
@@ -151,9 +151,9 @@ function drawScrew(ctx, x, y, angle) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
-  disc(ctx, 0, 0, 7, "#334a42");
+  disc(ctx, 0, 0, 7, "#374d6e");
   disc(ctx, 0, 0, 5.3, "#b2a483");
-  ctx.fillStyle = "#30423b";
+  ctx.fillStyle = "#303e56";
   ctx.fillRect(-4, -0.8, 8, 1.6);
   ctx.restore();
 }

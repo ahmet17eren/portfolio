@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Engineering projects by Ahmet Eren Aslan, from a real-time ADS-B receiver to retrieval for local language models.">
-  <meta name="theme-color" content="#f5f7f3">
+  <meta name="theme-color" content="#edf1f7">
   <title>Ahmet Eren Aslan · Engineering projects</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
   <script src="assets/clock.js" defer></script>
-  <script src="assets/movement.js" type="module"></script>
+  <script src="assets/movement.js?v=2" type="module"></script>
+  <script src="assets/transitions.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,7 +64,7 @@
         </nav>
       </div>
 
-      <article id="netradar" class="featured" aria-labelledby="netradar-title">
+      <article id="netradar" class="featured" aria-labelledby="netradar-title" data-reveal>
         <div class="featured-intro">
           <div>
             <p class="label">Real-time systems · Team project</p>
@@ -105,7 +106,7 @@
         </div>
       </article>
 
-      <article id="chatlab" class="project-row" aria-labelledby="chatlab-title">
+      <article id="chatlab" class="project-row" aria-labelledby="chatlab-title" data-reveal>
         <div class="project-lead">
           <p class="label">NetLAB research · In progress</p>
           <h3 class="project-title" id="chatlab-title">ChatLab</h3>
@@ -119,7 +120,7 @@
         </div>
       </article>
 
-      <article id="matrixnet" class="project-row" aria-labelledby="matrixnet-title">
+      <article id="matrixnet" class="project-row" aria-labelledby="matrixnet-title" data-reveal>
         <div class="project-lead">
           <p class="label">Java · Graph algorithms</p>
           <h3 class="project-title" id="matrixnet-title">MatrixNet</h3>
@@ -139,37 +140,37 @@
     <section id="more-projects" class="more-projects" aria-labelledby="more-title">
       <div class="section-head"><h2 id="more-title">More work</h2></div>
       <div class="project-grid">
-        <article id="gigmatch">
+        <article id="gigmatch" data-reveal>
           <p class="label">Java · Data structures</p>
           <h3>GigMatch Pro</h3>
           <p>A freelancer matching simulation with a custom hash table for lookups and indexed max-heaps to update service rankings as ratings or availability change.</p>
           <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/Project-2" aria-label="GigMatch Pro source">Source code</a>
         </article>
-        <article id="avl">
+        <article id="avl" data-reveal>
           <p class="label">Java · Data structures</p>
           <h3>AVL card-game simulation</h3>
           <p>A card-game simulator that uses self-balancing trees to index cards by attack and health as their stats change during play.</p>
           <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/project-1" aria-label="AVL card-game simulation source">Source code</a>
         </article>
-        <article id="gold-trail">
+        <article id="gold-trail" data-reveal>
           <p class="label">Java · Pathfinding</p>
           <h3>Gold Trail</h3>
           <p>A knight finds least-cost routes through weighted terrain with Dijkstra’s algorithm. A nearest-neighbor heuristic orders visits to multiple objectives.</p>
           <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw3" aria-label="Gold Trail source">Source code</a>
         </article>
-        <article id="brick-breaker">
+        <article id="brick-breaker" data-reveal>
           <p class="label">Java · Collision physics</p>
           <h3>Brick Breaker</h3>
           <p>An arcade coursework project with velocity components and surface normals for ball motion and collision response. A second version varies paddle size and ball speed during play.</p>
           <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw1" aria-label="Brick Breaker source">Source code</a>
         </article>
-        <article id="platformer">
+        <article id="platformer" data-reveal>
           <p class="label">Java · Object-oriented design</p>
           <h3>Puzzle platformer</h3>
           <p>A platformer that reuses one map across stages with different gravity and control rules. The map, player, stage configuration, and game loop live in separate components.</p>
           <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw2" aria-label="Puzzle platformer source">Source code</a>
         </article>
-        <article id="knights-tour">
+        <article id="knights-tour" data-reveal>
           <p class="label">Recursive search</p>
           <h3>Knight’s Tour solver</h3>
           <p>A backtracking solver that explores legal knight moves on a 24 × 24 board and revisits earlier decisions when a partial tour reaches a dead end.</p>
@@ -177,7 +178,7 @@
       </div>
     </section>
 
-    <section id="about" class="about" aria-labelledby="about-title">
+    <section id="about" class="about" aria-labelledby="about-title" data-reveal>
       <h2 id="about-title">About</h2>
       <div>
         <p>I study Computer Engineering at Boğaziçi University and contribute to NetLAB’s LabLM platform. During my AI internship at Baykar, I worked with locally hosted language models and explored how model choice affects response quality and inference cost.</p>
