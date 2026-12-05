@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=3">
   <script src="assets/clock.js" defer></script>
   <script src="assets/movement.js?v=2" type="module"></script>
   <script src="assets/transitions.js" type="module"></script>
+  <script src="assets/project-tabs.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,15 +57,15 @@
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <nav class="project-nav" aria-label="Jump to a project">
-          <a href="#netradar">NetRadar</a>
-          <a href="#chatlab">ChatLab</a>
-          <a href="#matrixnet">MatrixNet</a>
-          <a href="#more-projects">More work</a>
-        </nav>
       </div>
+      <nav class="project-tabs" aria-label="Project selection" data-project-tabs>
+        <a id="tab-netradar" href="#netradar">NetRadar</a>
+        <a id="tab-chatlab" href="#chatlab">ChatLab</a>
+        <a id="tab-matrixnet" href="#matrixnet">MatrixNet</a>
+        <a id="tab-more" href="#more-projects" aria-label="More work">More</a>
+      </nav>
 
-      <article id="netradar" class="featured" aria-labelledby="netradar-title" data-reveal>
+      <div id="netradar" class="featured" data-project-panel>
         <div class="featured-intro">
           <div>
             <p class="label">Real-time systems · Team project</p>
@@ -84,18 +85,18 @@
           <div class="featured-notes">
             <section id="receiver">
               <h4>What I built</h4>
-              <p>I implemented Mode S frame validation and decoding for ADS-B position and velocity. The resulting aircraft events feed the dashboard.</p>
+              <p>Mode S frame validation and ADS-B position and velocity decoding for the dashboard.</p>
             </section>
             <section id="delivery">
-              <h4>Why the queue mattered</h4>
-              <p>Slow HTTP requests could stall decoding while radio samples kept arriving. I moved delivery to a bounded, ordered worker so decoding could continue during a slow request.</p>
+              <h4>What I changed</h4>
+              <p>I moved HTTP delivery to a bounded, ordered queue to keep radio decoding running during slow requests.</p>
             </section>
           </div>
           <div class="measurements">
             <section id="replay">
               <h4 class="label">Controlled replay</h4>
               <p class="metric">4,767,744 <span>→</span> 0</p>
-              <p>Dropped samples before and after the change, using the same 24 million samples and 300 ms of added HTTP delay.</p>
+              <p>Dropped samples before and after the change. Same 24 million samples, with 300 ms of added HTTP delay.</p>
             </section>
             <section id="live">
               <h4 class="label">30-minute live run</h4>
@@ -104,23 +105,28 @@
             </section>
           </div>
         </div>
-      </article>
+      </div>
 
-      <article id="chatlab" class="project-row" aria-labelledby="chatlab-title" data-reveal>
+      <div id="chatlab" class="project-row" data-project-panel>
         <div class="project-lead">
           <p class="label">NetLAB research · In progress</p>
           <h3 class="project-title" id="chatlab-title">ChatLab</h3>
           <p id="problem">Conversation memory for LabLM, a self-hosted language-model platform for research labs.</p>
         </div>
         <div class="project-notes">
-          <h4 id="memory">Memory across conversations</h4>
-          <p>I’m developing a pipeline that retrieves relevant parts of a user’s earlier conversations and passes them to the local model as context for a new request.</p>
-          <ol class="flow" aria-label="Conceptual memory pipeline"><li>Conversation history</li><li>Retrieval</li><li>Local model</li></ol>
-          <p id="contributions">I also implemented conversation API endpoints with validation and pagination, and added integration tests for the API.</p>
+          <section class="note-card" id="memory">
+            <h4>Memory across conversations</h4>
+            <ol class="flow" aria-label="Conceptual memory pipeline"><li>Conversation history</li><li>Retrieval</li><li>Local model</li></ol>
+            <p>I’m building the retrieval step that selects earlier messages as context for a new request.</p>
+          </section>
+          <section class="note-card" id="contributions">
+            <h4>Conversation API</h4>
+            <p>I implemented conversation endpoints, request validation, pagination, and integration tests.</p>
+          </section>
         </div>
-      </article>
+      </div>
 
-      <article id="matrixnet" class="project-row" aria-labelledby="matrixnet-title" data-reveal>
+      <div id="matrixnet" class="project-row" data-project-panel>
         <div class="project-lead">
           <p class="label">Java · Graph algorithms</p>
           <h3 class="project-title" id="matrixnet-title">MatrixNet</h3>
@@ -130,58 +136,66 @@
           </div>
         </div>
         <div class="project-notes">
-          <h4 id="routing">Tracking cost and hops</h4>
-          <p>I used a custom priority queue for a Dijkstra-style search. Because link cost can depend on the hops taken so far, the simulator keeps both latency and hop count. It discards a route once another reaches the same host with equal or better values on both.</p>
-          <p id="connectivity">Graph traversals find connected components and cycles, and check when removing a host or link would split the graph.</p>
+          <section class="note-card" id="routing">
+            <h4>Tracking cost and hops</h4>
+            <ul class="note-list">
+              <li>A custom priority queue powers the Dijkstra-style search.</li>
+              <li>A route is dropped when another reaches the same host with equal or better latency and hop count.</li>
+            </ul>
+          </section>
+          <section class="note-card" id="connectivity">
+            <h4>Connectivity</h4>
+            <p>Graph traversals detect components and cycles and identify hosts or links whose removal would split the graph.</p>
+          </section>
         </div>
-      </article>
-    </section>
+      </div>
 
-    <section id="more-projects" class="more-projects" aria-labelledby="more-title">
-      <div class="section-head"><h2 id="more-title">More work</h2></div>
-      <div class="project-grid">
-        <article id="gigmatch" data-reveal>
-          <p class="label">Java · Data structures</p>
-          <h3>GigMatch Pro</h3>
-          <p>A freelancer matching simulation with a custom hash table for lookups and indexed max-heaps to update service rankings as ratings or availability change.</p>
-          <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/Project-2" aria-label="GigMatch Pro source">Source code</a>
-        </article>
-        <article id="avl" data-reveal>
-          <p class="label">Java · Data structures</p>
-          <h3>AVL card-game simulation</h3>
-          <p>A card-game simulator that uses self-balancing trees to index cards by attack and health as their stats change during play.</p>
-          <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/project-1" aria-label="AVL card-game simulation source">Source code</a>
-        </article>
-        <article id="gold-trail" data-reveal>
-          <p class="label">Java · Pathfinding</p>
-          <h3>Gold Trail</h3>
-          <p>A knight finds least-cost routes through weighted terrain with Dijkstra’s algorithm. A nearest-neighbor heuristic orders visits to multiple objectives.</p>
-          <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw3" aria-label="Gold Trail source">Source code</a>
-        </article>
-        <article id="brick-breaker" data-reveal>
-          <p class="label">Java · Collision physics</p>
-          <h3>Brick Breaker</h3>
-          <p>An arcade coursework project with velocity components and surface normals for ball motion and collision response. A second version varies paddle size and ball speed during play.</p>
-          <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw1" aria-label="Brick Breaker source">Source code</a>
-        </article>
-        <article id="platformer" data-reveal>
-          <p class="label">Java · Object-oriented design</p>
-          <h3>Puzzle platformer</h3>
-          <p>A platformer that reuses one map across stages with different gravity and control rules. The map, player, stage configuration, and game loop live in separate components.</p>
-          <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw2" aria-label="Puzzle platformer source">Source code</a>
-        </article>
-        <article id="knights-tour" data-reveal>
-          <p class="label">Recursive search</p>
-          <h3>Knight’s Tour solver</h3>
-          <p>A backtracking solver that explores legal knight moves on a 24 × 24 board and revisits earlier decisions when a partial tour reaches a dead end.</p>
-        </article>
+      <div id="more-projects" class="more-projects" data-project-panel>
+        <h3 class="more-heading" id="more-title">More work</h3>
+        <div class="project-grid">
+          <article id="gigmatch">
+            <p class="label">Java · Data structures</p>
+            <h4>GigMatch Pro</h4>
+            <p>A freelancer matching simulation with a custom hash table for lookups and indexed max-heaps to update service rankings as ratings or availability change.</p>
+            <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/Project-2" aria-label="GigMatch Pro source">Source code</a>
+          </article>
+          <article id="avl">
+            <p class="label">Java · Data structures</p>
+            <h4>AVL card-game simulation</h4>
+            <p>A card-game simulator that uses self-balancing trees to index cards by attack and health as their stats change during play.</p>
+            <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/project-1" aria-label="AVL card-game simulation source">Source code</a>
+          </article>
+          <article id="gold-trail">
+            <p class="label">Java · Pathfinding</p>
+            <h4>Gold Trail</h4>
+            <p>A knight finds least-cost routes through weighted terrain with Dijkstra’s algorithm. A nearest-neighbor heuristic orders visits to multiple objectives.</p>
+            <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw3" aria-label="Gold Trail source">Source code</a>
+          </article>
+          <article id="brick-breaker">
+            <p class="label">Java · Collision physics</p>
+            <h4>Brick Breaker</h4>
+            <p>An arcade coursework project with velocity components and surface normals for ball motion and collision response. A second version varies paddle size and ball speed during play.</p>
+            <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw1" aria-label="Brick Breaker source">Source code</a>
+          </article>
+          <article id="platformer">
+            <p class="label">Java · Object-oriented design</p>
+            <h4>Puzzle platformer</h4>
+            <p>A platformer that reuses one map across stages with different gravity and control rules. The map, player, stage configuration, and game loop live in separate components.</p>
+            <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw2" aria-label="Puzzle platformer source">Source code</a>
+          </article>
+          <article id="knights-tour">
+            <p class="label">Recursive search</p>
+            <h4>Knight’s Tour solver</h4>
+            <p>A backtracking solver that explores legal knight moves on a 24 × 24 board and revisits earlier decisions when a partial tour reaches a dead end.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="about" class="about" aria-labelledby="about-title" data-reveal>
       <h2 id="about-title">About</h2>
       <div>
-        <p>I study Computer Engineering at Boğaziçi University and contribute to NetLAB’s LabLM platform. During my AI internship at Baykar, I worked with locally hosted language models and explored how model choice affects response quality and inference cost.</p>
+        <p>I study Computer Engineering at Boğaziçi University and contribute to LabLM at NetLAB. My AI internship at Baykar focused on locally hosted language models.</p>
         <div class="link-row">
           <a href="https://github.com/ahmet17eren">GitHub</a>
           <a href="https://www.linkedin.com/in/ahmeterenaslan/">LinkedIn</a>
