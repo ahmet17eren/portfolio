@@ -3,64 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A routing and connectivity simulator with custom priority queues and a hop-sensitive cost model.">
-  <meta name="theme-color" content="#f4f6f1">
-  <title>MatrixNet · Ahmet Eren Aslan</title>
-  <link rel="icon" href="../assets/mark.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css">
+  <title>Projects · Ahmet Eren Aslan</title>
+  <link rel="canonical" href="../">
+  <meta http-equiv="refresh" content="0; url=../#matrixnet">
+  <script>
+    const destination = new URL("../", window.location.href);
+    destination.hash = window.location.hash || "#matrixnet";
+    window.location.replace(destination.href);
+  </script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="../"><img src="../assets/mark.png" alt="" width="33" height="33"> Ahmet Eren Aslan</a>
-      <nav aria-label="Main">
-        <a href="../#projects">Projects</a>
-        <a href="../#about">About</a>
-        <a href="https://github.com/ahmet17eren">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <header class="case-hero">
-      <a class="text-link back" href="../#projects">All projects</a>
-      <p class="label">Java · Data structures and algorithms</p>
-      <h1>MatrixNet</h1>
-      <p class="lede">MatrixNet is a Java coursework project for exploring how route costs and connectivity change as a simulated network evolves.</p>
-      <div class="link-row"><a class="text-link" href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/Project-3">Project source</a></div>
-    </header>
-
-    <div class="case-layout">
-      <aside aria-label="On this page">
-        <p class="label">On this page</p>
-          <a href="#model">Graph model</a>
-          <a href="#routing">Routing with a hop-sensitive cost</a>
-          <a href="#connectivity">Connectivity and failure analysis</a>
-      </aside>
-      <div class="case-content">
-        <section id="model" aria-labelledby="model-title">
-          <h2 id="model-title">Graph model</h2>
-          <p>Hosts are vertices and links are graph edges. The simulator stores adjacency information and exposes commands for changing the graph, finding routes, and inspecting topology. I used custom hash-table and heap implementations for the core state and routing queue.</p>
-        </section>
-        <section id="routing" aria-labelledby="routing-title">
-          <h2 id="routing-title">Routing with a hop-sensitive cost</h2>
-          <p>The search starts from Dijkstra’s priority-queue approach. A segment’s cost depends on how many hops the route has already taken, so the search records both accumulated latency and hop count for a host.</p>
-          <p>It retains alternatives when one has lower latency and the other uses fewer hops. A state can be pruned when another reaches the same host with equal or better values on both dimensions.</p>
-        </section>
-        <section id="connectivity" aria-labelledby="connectivity-title">
-          <h2 id="connectivity-title">Connectivity and failure analysis</h2>
-          <p>Graph traversals answer questions about connected components and cycles. The simulator also checks whether removing a host or a link would split the graph, which gives a way to discuss redundancy independently of route cost.</p>
-        </section>
-      </div>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner"><span>Ahmet Eren Aslan</span><a href="#top">Back to top</a></div>
-  </footer>
+<body>
+  <p><a href="../#matrixnet">Continue to the portfolio</a></p>
 </body>
 </html>
