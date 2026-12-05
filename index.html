@@ -10,11 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <script src="assets/clock.js" defer></script>
   <script src="assets/movement.js?v=2" type="module"></script>
   <script src="assets/transitions.js" type="module"></script>
   <script src="assets/project-tabs.js" type="module"></script>
+  <script src="assets/project-art.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,6 +76,10 @@
               <a href="https://github.com/adenizli/netradar">Team repository</a>
               <a href="https://github.com/adenizli/netradar/blob/main/docs/FIELD_BASELINE.md">Test report</a>
             </div>
+            <figure class="project-art">
+              <canvas data-project-art="netradar" aria-hidden="true"></canvas>
+              <figcaption>Radio sweep and queued event delivery</figcaption>
+            </figure>
           </div>
           <figure class="featured-preview">
             <img src="assets/netradar-demo.jpg" alt="NetRadar demo dashboard with a map of aircraft positions, a list of aircraft, and monitoring zones" width="1280" height="720" fetchpriority="high">
@@ -114,9 +119,12 @@
           <p id="problem">Conversation memory for LabLM, a self-hosted language-model platform for research labs.</p>
         </div>
         <div class="project-notes">
+          <figure class="project-art">
+            <canvas data-project-art="chatlab" aria-hidden="true"></canvas>
+            <figcaption>Conversation history, retrieval, and the local model</figcaption>
+          </figure>
           <section class="note-card" id="memory">
             <h4>Memory across conversations</h4>
-            <ol class="flow" aria-label="Conceptual memory pipeline"><li>Conversation history</li><li>Retrieval</li><li>Local model</li></ol>
             <p>I’m building the retrieval step that selects earlier messages as context for a new request.</p>
           </section>
           <section class="note-card" id="contributions">
@@ -136,6 +144,10 @@
           </div>
         </div>
         <div class="project-notes">
+          <figure class="project-art">
+            <canvas data-project-art="matrixnet" aria-hidden="true"></canvas>
+            <figcaption>One selected route through a graph of possible links</figcaption>
+          </figure>
           <section class="note-card" id="routing">
             <h4>Tracking cost and hops</h4>
             <ul class="note-list">
@@ -154,36 +166,60 @@
         <h3 class="more-heading" id="more-title">More work</h3>
         <div class="project-grid">
           <article id="gigmatch">
+            <figure class="project-art">
+              <canvas data-project-art="gigmatch" aria-hidden="true"></canvas>
+              <figcaption>Ranked candidates and the next assignment</figcaption>
+            </figure>
             <p class="label">Java · Data structures</p>
             <h4>GigMatch Pro</h4>
             <p>A freelancer matching simulation with a custom hash table for lookups and indexed max-heaps to update service rankings as ratings or availability change.</p>
             <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/Project-2" aria-label="GigMatch Pro source">Source code</a>
           </article>
           <article id="avl">
+            <figure class="project-art">
+              <canvas data-project-art="avl" aria-hidden="true"></canvas>
+              <figcaption>A left rotation restores the tree’s balance</figcaption>
+            </figure>
             <p class="label">Java · Data structures</p>
             <h4>AVL card-game simulation</h4>
             <p>A card-game simulator that uses self-balancing trees to index cards by attack and health as their stats change during play.</p>
             <a href="https://github.com/ahmet17eren/Data-Structures-Projects/tree/main/project-1" aria-label="AVL card-game simulation source">Source code</a>
           </article>
           <article id="gold-trail">
+            <figure class="project-art">
+              <canvas data-project-art="gold-trail" aria-hidden="true"></canvas>
+              <figcaption>A knight’s route through weighted terrain</figcaption>
+            </figure>
             <p class="label">Java · Pathfinding</p>
             <h4>Gold Trail</h4>
             <p>A knight finds least-cost routes through weighted terrain with Dijkstra’s algorithm. A nearest-neighbor heuristic orders visits to multiple objectives.</p>
             <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw3" aria-label="Gold Trail source">Source code</a>
           </article>
           <article id="brick-breaker">
+            <figure class="project-art">
+              <canvas data-project-art="brick-breaker" aria-hidden="true"></canvas>
+              <figcaption>A ball’s path through a series of bounces</figcaption>
+            </figure>
             <p class="label">Java · Collision physics</p>
             <h4>Brick Breaker</h4>
             <p>An arcade coursework project with velocity components and surface normals for ball motion and collision response. A second version varies paddle size and ball speed during play.</p>
             <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw1" aria-label="Brick Breaker source">Source code</a>
           </article>
           <article id="platformer">
+            <figure class="project-art">
+              <canvas data-project-art="platformer" aria-hidden="true"></canvas>
+              <figcaption>Two jump profiles on the same map</figcaption>
+            </figure>
             <p class="label">Java · Object-oriented design</p>
             <h4>Puzzle platformer</h4>
             <p>A platformer that reuses one map across stages with different gravity and control rules. The map, player, stage configuration, and game loop live in separate components.</p>
             <a href="https://github.com/ahmet17eren/Object-Oriented-Programming-Projects/tree/main/hw2" aria-label="Puzzle platformer source">Source code</a>
           </article>
           <article id="knights-tour">
+            <figure class="project-art">
+              <canvas data-project-art="knights-tour" aria-hidden="true"></canvas>
+              <figcaption>A tour branch and a backtrack on a board excerpt</figcaption>
+            </figure>
             <p class="label">Recursive search</p>
             <h4>Knight’s Tour solver</h4>
             <p>A backtracking solver that explores legal knight moves on a 24 × 24 board and revisits earlier decisions when a partial tour reaches a dead end.</p>
