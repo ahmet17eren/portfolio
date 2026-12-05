@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/clock.js" defer></script>
+  <script src="assets/movement.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +31,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true">
         <div class="clock-face" data-clock>
+          <canvas class="clockwork" data-movement></canvas>
           <div class="clock-ticks"></div>
           <div class="clock-ticks clock-ticks-major"></div>
           <span class="clock-number clock-noon">12</span>
